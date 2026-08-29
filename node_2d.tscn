@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://xho8ia6ixelg"]
+
+[ext_resource type="Texture2D" uid="uid://ciaa1oauglxqv" path="res://Untitled46_20260829125208.png" id="1_0hol4"]
+[ext_resource type="Texture2D" uid="uid://ckwphm4tj6kp6" path="res://pole.png" id="2_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://idh3uxdhyhjw" path="res://collision_shape_2d.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://b1b07s7phom0d" path="res://rigid_body_2d.tscn" id="4_0hol4"]
+[ext_resource type="PackedScene" uid="uid://dbph2gm6v51u5" path="res://ball.tscn" id="5_q6r6c"]
+[ext_resource type="AudioStream" uid="uid://dwj70bcc2prxi" path="res://prettyjohn1-summer-500586.mp3" id="6_kdubu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmfdm"]
+size = Vector2(1204, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktge6"]
+size = Vector2(55, 389.5)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d21ai"]
+bounce = 0.52
+absorbent = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kdubu"]
+bounce = 0.38
+absorbent = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q6r6c"]
+bounce = 0.75
+
+[node name="Node2D" type="Node2D" unique_id=899256240]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=591062084]
+z_index = -469
+offset_right = 1160.8889
+offset_bottom = 653.0
+texture = ExtResource("1_0hol4")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_lock_ = true
+
+[node name="Pole" type="Sprite2D" parent="." unique_id=1402865423]
+position = Vector2(569, 259)
+scale = Vector2(0.8, 0.7314815)
+texture = ExtResource("2_q6r6c")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=33423524]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1878744187]
+position = Vector2(592, -3.5)
+shape = SubResource("RectangleShape2D_rmfdm")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=852107646]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=717446133]
+position = Vector2(595, 654)
+shape = SubResource("RectangleShape2D_rmfdm")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=121540023]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=346817351]
+position = Vector2(0, 539)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_rmfdm")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1016080263]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=738189386]
+position = Vector2(1161, 519)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_rmfdm")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1857212146]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=891830632]
+position = Vector2(592.5, 487.25)
+shape = SubResource("RectangleShape2D_ktge6")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=313968753]
+stream = ExtResource("6_kdubu")
+autoplay = true
+
+[node name="Chiikawa" parent="." unique_id=25323151 instance=ExtResource("3_epypp")]
+position = Vector2(351, 459)
+physics_material_override = SubResource("PhysicsMaterial_d21ai")
+gravity_scale = 1.5
+
+[node name="Hachiware" parent="." unique_id=508943492 instance=ExtResource("4_0hol4")]
+position = Vector2(-501, -295)
+physics_material_override = SubResource("PhysicsMaterial_kdubu")
+gravity_scale = 1.5
+
+[node name="ball" parent="." unique_id=956756005 instance=ExtResource("5_q6r6c")]
+position = Vector2(-921, -612)
+mass = 0.8
+physics_material_override = SubResource("PhysicsMaterial_q6r6c")

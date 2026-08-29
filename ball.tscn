@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dbph2gm6v51u5"]
+
+[ext_resource type="Texture2D" uid="uid://djtar0crcr07v" path="res://volleyball.png" id="1_x8fbi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ktge6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sal84"]
+radius = 593.3705
+
+[node name="ball" type="RigidBody2D" unique_id=956756005]
+physics_material_override = SubResource("PhysicsMaterial_ktge6")
+
+[node name="Volleyball" type="Sprite2D" parent="." unique_id=1817195444]
+position = Vector2(1517, 690)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_x8fbi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2132816255]
+position = Vector2(1519, 692)
+scale = Vector2(0.15, 0.15)
+shape = SubResource("CircleShape2D_sal84")

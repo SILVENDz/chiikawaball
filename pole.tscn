@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cl2ivvlvtjydh"]
+
+[ext_resource type="Texture2D" uid="uid://ckwphm4tj6kp6" path="res://pole.png" id="1_m55ix"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sal84"]
+size = Vector2(94, 539.5)
+
+[node name="pole" type="RigidBody2D" unique_id=664497540]
+
+[node name="Pole" type="Sprite2D" parent="." unique_id=1067257399]
+position = Vector2(408, 139)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_m55ix")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719028724]
+position = Vector2(430, 353.00003)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("RectangleShape2D_sal84")
